@@ -284,7 +284,7 @@ public class Main extends Activity {
  }
  protected void onActivityResult(int id,int result,Intent data){
   super.onActivityResult(id,result,data);
-  
+
   if(id==2&&result==RESULT_OK&&data!=null&&invite!=null&&!cameraMode()&&Invite.fresh(scanned,SystemClock.elapsedRealtime())){
    Intent service=new Intent(this,Share.class).putExtra("invite",invite).putExtra("scanned",scanned).putExtra("grant",data);
    startForegroundService(service);

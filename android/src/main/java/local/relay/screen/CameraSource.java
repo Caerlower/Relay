@@ -67,7 +67,7 @@ final class CameraSource implements AutoCloseable {
  private final CountDownLatch ready=new CountDownLatch(1),released=new CountDownLatch(1);
  private static boolean contains(int[] values,int value){return values!=null&&Arrays.stream(values).anyMatch(x->x==value);}
  String findLens(boolean front)throws Exception {
-  
+
   for(String candidate:manager.getCameraIdList()){
    CameraCharacteristics ch=manager.getCameraCharacteristics(candidate);
    if(!Objects.equals(ch.get(CameraCharacteristics.LENS_FACING),front?CameraCharacteristics.LENS_FACING_FRONT:CameraCharacteristics.LENS_FACING_BACK))continue;
